@@ -74,7 +74,7 @@ test('integración real: el kernel nativo pilota el gemelo y decide regresar den
     assert.equal(result.status, 0, result.stderr);
     const report = JSON.parse(readFileSync(output, 'utf8'));
     assert.equal(report.schema, 'magata-ares-twin-integration/1');
-    assert.equal(report.twin.version, '0.5.0-alpha.3');
+    assert.equal(report.twin.version, readJson('../Robocup/Categorias/Rescue Maze/digital twin/package.json').version);
     assert.equal(report.twin.modified, false);
     assert.equal(report.map.sha256, sha256('twin/maps/ares-practica-7x7.json'));
     assert.deepEqual(report.pilot.settings, { policy: 'ares', params: {}, timeLimit: 180, moveTime: 4.2 });

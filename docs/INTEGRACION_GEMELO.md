@@ -2,7 +2,7 @@
 
 ## 1. Frontera de responsabilidades
 
-El gemelo comprobado es la versión `0.5.0-alpha.3`, construida desde la rama publicada `feat/robot-05-camaras-kit` del repositorio hermano. La integración no requiere ni realiza cambios en el gemelo.
+Esta guía partió de la integración con el gemelo `0.5.0-alpha.3` (rama `feat/robot-05-camaras-kit`). Desde ARES `v0.1.1` se entrega junto al gemelo `0.5.0-alpha.4`, que incorpora el cargador, el artefacto y el panel descritos en la sección 6. Los repositorios conservan historias independientes.
 
 ```text
 Sesión real de Simulation del gemelo (20 Hz de control, 200 Hz de física)
@@ -74,3 +74,30 @@ npm run twin:benchmark
 ```
 
 Para añadir otro campo deberá revisarse el límite de 7×7 del piloto: sus dimensiones y coordenadas observadas están especializadas al fixture. También queda pendiente una estrategia de percepción para no entrar a negras, observación de víctimas o kits desde el gemelo y, sobre todo, portar la máquina de estados al firmware del robot real. Nada de eso se declara implementado aquí.
+
+## 6. ARES nativo conduce el robot visible del gemelo
+
+`firmware/wasm/ares_bridge.cpp` exporta la ABI C del mismo objeto C++ `magata::ares`; no reimplementa la política en JavaScript. La compilación reproducible es:
+
+```powershell
+npm run build:wasm
+# o: node tools/build_wasm.mjs --out=build/ares.wasm
+```
+
+Requiere Zig 0.17.1 en `../.deps/ziglang/zig.exe`, `ZIG_EXE` o PATH. El script pasa las rutas relativas canónicas al compilador, usa `-target wasm32-wasi -std=c++17 -O2 -fno-rtti -mexec-model=reactor` y caché bajo `build/`. El reactor de salida pesa **1 518 132 B** y tiene SHA-256 `d36c80e9a198dc5d5b26258f784232047e0ec80e652d9946e6b87cb2230062ef`, idéntico al artefacto de distribución del gemelo. Los binarios de `build/` continúan siendo regenerables e ignorados por Git.
+
+El módulo ES sin APIs Node `twin/ares-wasm.mjs` compila e instancia el reactor con pilas WASI de retorno, llama a `_initialize` y traduce cada consulta a `ares_reset`, carga de celdas/visitas/perfil/configuración y evaluación. Devuelve la misma decisión de exploración o salida que el host. El gemelo sirve una copia versionada en `vendor/ares/ares.wasm` y su adaptador de banco es `src/core/ares-driver.js`.
+
+```text
+Navegador: app.js → fetch vendor/ares/ares.wasm → WebAssembly.instantiate
+    → createAresDriver(robot del gemelo, kernel.evaluate)
+    → decisión/ruta ARES → robot.drive/stop → física + robot 3D + estela
+```
+
+La ruta del visor mantiene las mismas fronteras que el host: el piloto observa tipos al entrar, infiere aristas abiertas con ToF y pide una agenda al kernel. No recibe el mapa oculto ni ejecuta el HAL de cámaras/ADC raw 0.5. El panel del gemelo lo declara co-simulación de laboratorio y `hardwareProfile.verifiedOnRobot:false`.
+
+Verificación al publicar `v0.1.1`:
+
+- `npm test`: **9/9**, incluidas dos pruebas nuevas. La primera compara por SHA-256 el WASM reconstruido con el vendorizado y el cargador de ambos repositorios. La segunda corre el host nativo y el WASM dentro de `Simulation` con seed 2027, 180 s y `moveTime=4.2` y compara resumen físico, puntuación, 20 decisiones, 3600 ticks, parada en inicio, traza, rutas y celdas observadas: iguales. La frontera JSON normaliza el cero negativo `-0` del chasis.
+- En Chromium real con el gemelo `0.5.0-alpha.4`, banco ARES de 300 s, se observó el robot desplazándose con ARES como control por defecto: pausa numéricamente estable, final cooperativo en 2,62 s desde la reanudación, exportación correcta y cero errores de página/consola/red. Resultado: 35 decisiones, 32 celdas observadas, regreso al inicio, 85 puntos de práctica, LoP 0. La evidencia está en el repositorio hermano: `docs/evidencias/evidencia-ares-integracion-7x7-s2027-20261229t153249z.json`.
+- El resultado de 85 puntos es a 300 s y el canónico de la tabla es a 180 s: no se usan para afirmar mejora de política. Tampoco se infiere rendimiento físico. La próxima frontera real es llevar la máquina de estados al firmware del robot y añadir percepción que reconozca riesgos, víctimas y kits; no forma parte de esta entrega.

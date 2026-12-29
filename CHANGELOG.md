@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.1.1] — 2026-12-29 — ARES nativo en el visor
+
+### Añadido
+
+- Puente C ABI `firmware/wasm/ares_bridge.cpp` sobre el mismo kernel C++17; compilación Zig 0.17.1 a reactor `wasm32-wasi` con `tools/build_wasm.mjs` y salida regenerable `build/ares.wasm`.
+- Cargador sin APIs Node `twin/ares-wasm.mjs` y entrega del artefacto al gemelo `0.5.0-alpha.4`, que lo ejecuta en el navegador y conduce con él su robot 3D de práctica. ARES es ahora el control por defecto del visor en su banco 7×7; el firmware raw 0.5 permanece aparte.
+- Pruebas `tests/ares-wasm.test.mjs`: igualdad byte a byte del reactor reconstruido con el vendido y paridad de la sesión completa de 180 s frente al host nativo (resumen físico, puntuación, decisiones, traza, rutas y celdas observadas). `npm test` pasa a **9/9**.
+
+### Medido y límites
+
+- WASM: 1 518 132 B, SHA-256 `d36c80e9a198dc5d5b26258f784232047e0ec80e652d9946e6b87cb2230062ef`; reproduce el host en el fixture de 180 s con 20 decisiones, 18 celdas y 50 puntos.
+- En Chromium real, Gemelo `0.5.0-alpha.4`, sesión de 300 s: 35 decisiones, 32 celdas, regreso al inicio, 85 puntos de práctica, cero víctimas y LoP 0; pausa estable y exportación de evidencia sin errores. La evidencia y sus límites viven en el repositorio del gemelo.
+- Sigue siendo co-simulación de banco: usa pose, rangos y tipos de baldosa heredados, no el HAL raw de cámaras/ADC ni hardware físico. Sólo admite el fixture 7×7 sin víctimas; no demuestra superioridad estadística.
+
 ## [0.1.0] — 2026-12-29 — laboratorio ARES-P2 + gemelo
 
 ### Verificado

@@ -1,32 +1,34 @@
 # Magata MazeSolver 2027 · ARES-P2-SIM
 
-Repositorio independiente de investigación para el planificador **ARES-P2**: un núcleo C++17 de políticas de exploración, comparado contra el oráculo Python y conectado en laboratorio con una copia sin modificar de [Rescue Maze Digital Twin](../Robocup/Categorias/Rescue%20Maze/digital%20twin).
+Repositorio independiente de investigación para el planificador **ARES-P2**: un núcleo C++17 de políticas de exploración, comparado contra el oráculo Python e integrado en laboratorio con [Rescue Maze Digital Twin](../Robocup/Categorias/Rescue%20Maze/digital%20twin). Desde v0.1.1 el mismo núcleo también se compila a WASM y conduce el robot 3D del visor.
 
-> **Estado:** `v0.1.0` experimental de laboratorio. El planificador nativo está implementado y verificado numéricamente contra el oráculo. La conexión con el gemelo es una **co-simulación de banco 7×7**, no firmware autónomo del robot físico ni una puntuación oficial de Rescue Maze.
+> **Estado:** `v0.1.1` experimental de laboratorio. El planificador nativo está implementado y verificado numéricamente contra el oráculo. Su conexión con el gemelo es una **co-simulación de banco 7×7**, no firmware autónomo del robot físico ni una puntuación oficial de Rescue Maze.
 
 ## Resultado comprobable
 
 | Comprobación | Observación | Evidencia |
 |---|---|---|
 | Paridad Python O ↔ C++17 | **1 584 episodios**, 116 806 llamadas de política, 116 806 planes de salida, 115 222 candidatos seleccionados, **0 discrepancias**, error numérico absoluto máximo **0.0** | [Informe completo](docs/evidencias/paridad-python-cpp.json) |
-| Suite automatizada | **7/7 pruebas** aprobadas; incluye humo vigente Python↔C++, exportador determinista, rechazo de tamaño no soportado e integración real con el gemelo | `npm test` |
+| Suite automatizada | **9/9 pruebas** aprobadas; incluye humo vigente Python↔C++, exportador determinista, rechazo de tamaño no soportado, integración nativa y paridad nativa↔WASM con el gemelo | `npm test` |
 | Integración con gemelo | A 180 s y coste de arista calibrado 4.2 s: las cuatro políticas nativas completan **20 decisiones**, visitan **18 celdas**, regresan al inicio y obtienen **50 puntos de práctica**, LoP 0 | [Resumen](docs/evidencias/benchmark-gemelo-7x7-s2027.json), [informe ARES](docs/evidencias/gemelo-ares-7x7-s2027.json) |
+| ARES en el visor | El reactor C++17→WASM reconstruido coincide byte a byte con el distribuido; a 180 s reproduce resumen, decisiones, traza, rutas y celdas del host nativo. En Chromium real a 300 s: 35 decisiones, 32 celdas, 85 puntos de práctica, LoP 0 | [Integración](docs/INTEGRACION_GEMELO.md), [evidencia de interfaz](../Robocup/Categorias/Rescue%20Maze/digital%20twin/docs/evidencias/evidencia-ares-integracion-7x7-s2027-20261229t153249z.json) |
 
 La puntuación anterior es la estimación del banco de práctica del gemelo. **No se compara con el puntaje oficial ni con el oráculo Python**, que miden otra cosa con otros contratos.
 
 ## Inicio rápido
 
-Requisitos efectivamente usados: Windows, PowerShell, Node.js 22 o posterior (probado con 26.8.1), Python 3.13 y Visual Studio Build Tools MSVC x64. No hay dependencias npm externas para ejecutar las pruebas. El gemelo debe estar instalado como hermana del repositorio o indicarse con `MAGATA_TWIN_ROOT`.
+Requisitos efectivamente usados: Windows, PowerShell, Node.js 22 o posterior (probado con 26.8.1), Python 3.13, Visual Studio Build Tools MSVC x64 y Zig 0.17.1 (se busca en `../.deps/ziglang/zig.exe` o en `ZIG_EXE`). No hay dependencias npm externas para ejecutar las pruebas. El gemelo debe estar instalado como hermana del repositorio o indicarse con `MAGATA_TWIN_ROOT`.
 
 ```powershell
-npm test                         # compila el host y ejecuta las 7 pruebas
+npm test                         # compila host + WASM y ejecuta las 9 pruebas
+npm run build:wasm               # reactor wasm32-wasi en build/ares.wasm, sin red
 npm run parity:smoke             # 26 episodios Python ↔ C++; ~2.5 s
 npm run twin:benchmark           # cuatro políticas sobre el mismo fixture, 180 s
 node twin\run_integration.mjs --policy=ares --max-time=180 --move-time=4.2 --out=build\ares.json
 python tools\export_twin_map.py --width=7 --height=7 --seed=2027 --output=twin\maps\ares-practica-7x7.json
 ```
 
-`npm test` ejecuta `tools/build_host.ps1` antes de las pruebas. El ejecutable resultante, objetos y cachés están ignorados por Git y se regeneran. Si el gemelo está en otra ruta:
+`npm test` ejecuta `tools/build_host.ps1` y `tools/build_wasm.mjs` antes de las pruebas. El ejecutable, WASM de `build/`, objetos y cachés están ignorados por Git y se regeneran. Si el gemelo está en otra ruta:
 
 ```powershell
 node twin\run_integration.mjs --policy=adaptive --max-time=180 --twin="C:\ruta\digital twin"
@@ -39,19 +41,21 @@ firmware/include/ares/kernel.hpp  +  firmware/src/kernel.cpp   ← políticas C+
                   │
         host/main.cpp + host/json_lite.hpp                     ← anfitrión JSONL, no firmware
           ├── tools/parity.py  ↔  oracle/referencia/…           ← paridad numérica O ↔ C++
-          └── twin/ares-pilot.mjs  ↔  Simulation JS del gemelo  ← laboratorio conductual 7×7
+          ├── twin/ares-pilot.mjs  ↔  Simulation JS del gemelo  ← laboratorio conductual 7×7
+          └── firmware/wasm/ares_bridge.cpp → build/ares.wasm  ← reactor para el visor alpha.4
 ```
 
 - **`firmware/`**: aquí significa *núcleo portable de planificación*, no una imagen para ESP32. `plan_next` elige frontera/objetivo y `plan_exit` calcula el regreso. Las reglas de selección y costes están en la [especificación ARES-P2](docs/especificacion/03_algoritmo_ares_v2.md).
 - **`host/`**: proceso nativo que recibe una consulta JSON por línea y devuelve una decisión. Sirve igual para paridad y para el gemelo; no conoce el mapa oculto.
 - **`oracle/referencia/`**: simulador y políticas Python heredados de la especificación de trabajo. Se conservan para reproducir la paridad; no son una fuente oficial del certamen ni se afirma que sean código de despliegue del robot.
 - **`twin/ares-pilot.mjs`**: guía de movimiento y observación para la API pública heredada del gemelo. El piloto **no es el kernel** y su lazo no está implementado en el microcontrolador.
+- **`firmware/wasm/ares_bridge.cpp` y `twin/ares-wasm.mjs`**: puente C ABI del mismo kernel y cargador WASI sin APIs Node. `tools/build_wasm.mjs` usa Zig 0.17.1 y reproduce el WASM de `vendor/ares/ares.wasm` en el gemelo; las pruebas comparan bytes y comportamiento nativo↔WASM.
 - **`docs/especificacion/`**: material de trabajo recibido para esta línea. `docs/evidencias/` contiene resultados generados y fechados, no caché.
 - **`tools/parity.py`**: suite Python↔C++. Las opciones son `--suite smoke|full`, `--exe` y `--output`.
 
 ## Qué significa la integración con el gemelo
 
-El gemelo local probado es `Rescue Maze · Digital Twin 0.5.0-alpha.3`, en su rama publicada `feat/robot-05-camaras-kit`, commit `8f5f2ab`. Este repositorio **no edita el gemelo**. El runner importa su `Simulation` determinista de 20 Hz y carga el piloto como programa `.mjs`; por cada decisión lanza el ejecutable C++ nativo mediante una consulta JSON. La locomoción es del gemelo; el planificador es el C++ real.
+La integración parte del gemelo `0.5.0-alpha.3` y se entrega con `0.5.0-alpha.4`, que añade el contrato WASM y la vista ARES. Ambos repositorios se versionan por separado. El runner Node importa `Simulation` determinista de 20 Hz y carga el piloto como programa `.mjs`; por cada decisión lanza el ejecutable C++ nativo mediante JSON. La ruta del visor instancia `build/ares.wasm` en el navegador y usa el mismo piloto adaptado como `src/core/ares-driver.js`. En ambas la locomoción y la física son del gemelo; las decisiones son del kernel C++ real. El detalle de la ruta WASM está en [Integración y protocolo](docs/INTEGRACION_GEMELO.md).
 
 El fixture `twin/maps/ares-practica-7x7.json` se exporta desde un campo normativo Python con semilla 2027. Conserva muros, tipos de baldosa y dos resaltos; **no contiene víctimas**. El piloto mide la máscara de aristas con la telemetría de rangos y reconoce el tipo al entrar. Las fronteras no visitadas sólo exponen su arista de regreso conocida; por ello el mapa observado puede ser optimista acerca de salidas aún no vistas.
 
