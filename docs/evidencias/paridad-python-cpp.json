@@ -1,0 +1,32 @@
+{
+  "schema": "magata-ares-parity/1",
+  "suite": "full",
+  "episodes": 1584,
+  "fields": 72,
+  "variants": {
+    "frontier": 288,
+    "density": 144,
+    "ares": 648,
+    "adaptive": 504
+  },
+  "policy_calls": 116806,
+  "selected": 115222,
+  "no_candidate_calls": 1584,
+  "exit_plans_checked": 116806,
+  "max_abs_numeric_error": 0,
+  "oracle_seconds": 250.713,
+  "host_seconds": 235.21,
+  "comparison_seconds": 13.183,
+  "hashes": {
+    "firmware/include/ares/kernel.hpp": "e4dbade4713b42a2ac1fdfb2585fa8317a885f892dba3018828ef38c0b45ec08",
+    "firmware/src/kernel.cpp": "b4ee3ba78baa2f8889e2a75453b5e151fcd6d6b33b2a08b25b0a58e9537e7e42",
+    "host/main.cpp": "69c1eb13d6f01dcf2e165813b2d982c9f0a3d5a9ef5b4dc604369e5d68e9e55a",
+    "oracle/referencia/puntuacion_maxima/politicas_normativas.py": "724ac5f18e8d0f397eda4c8664c94a07de917c303b012f2ba54b01c119cf6588",
+    "oracle/referencia/puntuacion_maxima/simulador_normativo.py": "a40147d304bc7b9f8e5e6d8b8c371010eacb27b965f01c03c92e7ec64b3d50d0",
+    "oracle/referencia/puntuacion_maxima/modelo_puntuacion.py": "fdc76e4ea577669781c501ef00a85d78fb8f34fbd9d142937866fd89742ddd73",
+    "oracle/referencia/simulaciones/explorador_laberintos.py": "89a3e3f5d2200c4051a65180ba41e2add59759b5a8f615a0d990111772cb21ea"
+  },
+  "host_executable_sha256": "855f31a5379be7fdad0f73851c0408f5b1b4797b6aa2985a0fc2cb8bf3e7da07",
+  "total_failures": 0,
+  "failures_sample": []
+}
