@@ -1,0 +1,150 @@
+{
+  "schema": "magata-ares-twin-benchmark/1",
+  "generatedAt": "2026-12-29T15:03:30.954Z",
+  "scope": "Comparación de práctica en un único campo sintético 7×7. El adaptador usa telemetría de pose y la API heredada; no es evidencia de rendimiento físico ni de supremacía estadística.",
+  "conditions": {
+    "maxTime": 180,
+    "moveTime": 4.2,
+    "seed": 2027,
+    "map": "twin/maps/ares-practica-7x7.json",
+    "twinVersion": "0.5.0-alpha.3"
+  },
+  "hashes": {
+    "map": "413ff155919681d4cc3795a19de6614c2b7748b805471aba129aed8baf45380f",
+    "pilot": "33059efdb0e356baadfabe853b61658a8eff58a463584589d3076764899d194a",
+    "runner": "b1a805c66f2dd4e95a891ee51d0270d1681c9ae2696a79b634ab6a9912f64cab",
+    "kernel": "b4ee3ba78baa2f8889e2a75453b5e151fcd6d6b33b2a08b25b0a58e9537e7e42",
+    "host": "69c1eb13d6f01dcf2e165813b2d982c9f0a3d5a9ef5b4dc604369e5d68e9e55a",
+    "hostExecutable": "fad9a63f6b85efc31d40ac63a11e917f399b5884c36dc2142666517e4e2a4d4b"
+  },
+  "results": [
+    {
+      "policy": "frontier",
+      "decisions": 20,
+      "uniqueVisited": 18,
+      "status": "ended",
+      "endReason": "time",
+      "simulatedTime": 180,
+      "wallMs": 1488.85,
+      "stoppedAtExit": true,
+      "practiceScore": 50,
+      "practiceBreakdown": {
+        "blue": 40,
+        "silver": 10,
+        "bumps": 0,
+        "ramps": 0,
+        "stairs": 0,
+        "victims": 0
+      },
+      "lop": 0,
+      "finalPose": {
+        "x": 0.18496696400470353,
+        "y": 0.1500004458540425,
+        "heading": -3.141579901664143
+      },
+      "lastPlan": {
+        "found": false,
+        "exitRouteFound": true,
+        "exitWithinTime": true,
+        "exitRouteLength": 1
+      }
+    },
+    {
+      "policy": "density",
+      "decisions": 20,
+      "uniqueVisited": 18,
+      "status": "ended",
+      "endReason": "time",
+      "simulatedTime": 180,
+      "wallMs": 1041.26,
+      "stoppedAtExit": true,
+      "practiceScore": 50,
+      "practiceBreakdown": {
+        "blue": 40,
+        "silver": 10,
+        "bumps": 0,
+        "ramps": 0,
+        "stairs": 0,
+        "victims": 0
+      },
+      "lop": 0,
+      "finalPose": {
+        "x": 0.18496696400470353,
+        "y": 0.1500004458540425,
+        "heading": -3.141579901664143
+      },
+      "lastPlan": {
+        "found": false,
+        "exitRouteFound": true,
+        "exitWithinTime": true,
+        "exitRouteLength": 1
+      }
+    },
+    {
+      "policy": "ares",
+      "decisions": 20,
+      "uniqueVisited": 18,
+      "status": "ended",
+      "endReason": "time",
+      "simulatedTime": 180,
+      "wallMs": 986.33,
+      "stoppedAtExit": true,
+      "practiceScore": 50,
+      "practiceBreakdown": {
+        "blue": 40,
+        "silver": 10,
+        "bumps": 0,
+        "ramps": 0,
+        "stairs": 0,
+        "victims": 0
+      },
+      "lop": 0,
+      "finalPose": {
+        "x": 0.18496696400470353,
+        "y": 0.1500004458540425,
+        "heading": -3.141579901664143
+      },
+      "lastPlan": {
+        "found": false,
+        "exitRouteFound": true,
+        "exitWithinTime": true,
+        "exitRouteLength": 1
+      }
+    },
+    {
+      "policy": "adaptive",
+      "decisions": 20,
+      "uniqueVisited": 18,
+      "status": "ended",
+      "endReason": "time",
+      "simulatedTime": 180,
+      "wallMs": 976.49,
+      "stoppedAtExit": true,
+      "practiceScore": 50,
+      "practiceBreakdown": {
+        "blue": 40,
+        "silver": 10,
+        "bumps": 0,
+        "ramps": 0,
+        "stairs": 0,
+        "victims": 0
+      },
+      "lop": 0,
+      "finalPose": {
+        "x": 0.18496696400470353,
+        "y": 0.1500004458540425,
+        "heading": -3.141579901664143
+      },
+      "lastPlan": {
+        "found": false,
+        "exitRouteFound": true,
+        "exitWithinTime": true,
+        "exitRouteLength": 1
+      }
+    }
+  ],
+  "observations": {
+    "identicalOutcomeAcrossPolicies": true,
+    "interpretation": "En este fixture sin víctimas ni rangos diferenciados y con coste de arista calibrado, las cuatro políticas producen el mismo recorrido. El experimento comprueba integración y presupuesto de regreso; no demuestra ventaja de ARES."
+  }
+}

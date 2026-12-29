@@ -1,0 +1,388 @@
+{
+  "schema": "rescue-maze-digital-twin/map@1",
+  "id": "ares-integracion-7x7-s2027",
+  "name": "Campo ARES de integración · 7×7",
+  "description": "Mapa de práctica importado del generador normativo para una prueba de co-simulación. No incluye víctimas ni pretende reproducir el puntaje del banco Python. Los resaltos se orientan NS en esta exportación geométrica.",
+  "source": "Exportación de práctica desde oracle/referencia/puntuacion_maxima/simulador_normativo.py (familia=perfecto, escenario=mixto, semilla=2027); no es mapa oficial ni incluye víctimas.",
+  "tile": {
+    "width": 0.3,
+    "height": 0.3
+  },
+  "start": {
+    "cell": [
+      0,
+      0
+    ],
+    "headingDeg": 0
+  },
+  "cells": [
+    [
+      {
+        "kind": "start",
+        "walls": [
+          "N",
+          "S",
+          "W"
+        ]
+      },
+      {
+        "kind": "blue",
+        "walls": [
+          "N",
+          "S"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "N",
+          "S"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "N",
+          "E"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "N",
+          "W"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "N",
+          "S"
+        ]
+      },
+      {
+        "kind": "blue",
+        "walls": [
+          "N",
+          "E"
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "normal",
+        "walls": [
+          "N",
+          "W"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "N"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "N",
+          "E",
+          "S"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "E",
+          "W"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "W"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "N",
+          "E"
+        ],
+        "bump": {
+          "height": 0.01,
+          "orientation": "NS"
+        }
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "E",
+          "W"
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "normal",
+        "walls": [
+          "E",
+          "W"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "S",
+          "W"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "N",
+          "S"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "E",
+          "S"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "E",
+          "S",
+          "W"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "E",
+          "W"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "E",
+          "W"
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "silver",
+        "walls": [
+          "S",
+          "W"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "N",
+          "E"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "N",
+          "W"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "N",
+          "E"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "N",
+          "W"
+        ]
+      },
+      {
+        "kind": "silver",
+        "walls": [
+          "E",
+          "S"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "E",
+          "W"
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "black",
+        "walls": [
+          "N",
+          "E",
+          "W"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "S",
+          "W"
+        ]
+      },
+      {
+        "kind": "blue",
+        "walls": [
+          "E",
+          "S"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "E",
+          "W"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "E",
+          "W"
+        ]
+      },
+      {
+        "kind": "black",
+        "walls": [
+          "N",
+          "E",
+          "W"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "E",
+          "W"
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "normal",
+        "walls": [
+          "W"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "N",
+          "S"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "N",
+          "E",
+          "S"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "S",
+          "W"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "E",
+          "S"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "E",
+          "W"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "E",
+          "W"
+        ],
+        "bump": {
+          "height": 0.01,
+          "orientation": "NS"
+        }
+      }
+    ],
+    [
+      {
+        "kind": "silver",
+        "walls": [
+          "S",
+          "W"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "N",
+          "S"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "N",
+          "S"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "N",
+          "S"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "N",
+          "S"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "S"
+        ]
+      },
+      {
+        "kind": "normal",
+        "walls": [
+          "E",
+          "S"
+        ]
+      }
+    ]
+  ],
+  "victims": []
+}

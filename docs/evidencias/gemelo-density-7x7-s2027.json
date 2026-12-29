@@ -1,0 +1,1469 @@
+{
+  "schema": "magata-ares-twin-integration/1",
+  "generatedAt": "2026-12-29T15:03:28.649Z",
+  "scope": "Co-simulación de laboratorio. ARES es el C++ nativo; la guía usa telemetría de pose del banco legacy del gemelo. No es firmware 0.5, robot físico ni puntuación oficial.",
+  "policy": "density",
+  "params": {},
+  "map": {
+    "file": "ares-practica-7x7.json",
+    "id": "ares-integracion-7x7-s2027",
+    "sha256": "413ff155919681d4cc3795a19de6614c2b7748b805471aba129aed8baf45380f",
+    "validation": {
+      "ok": true,
+      "warnings": []
+    }
+  },
+  "twin": {
+    "version": "0.5.0-alpha.3",
+    "engine": "Simulation JS determinista",
+    "api": "programa .mjs heredado",
+    "modified": false
+  },
+  "kernelHostSha256": "fad9a63f6b85efc31d40ac63a11e917f399b5884c36dc2142666517e4e2a4d4b",
+  "pilotModuleSha256": "33059efdb0e356baadfabe853b61658a8eff58a463584589d3076764899d194a",
+  "seed": 2027,
+  "maxTime": 180,
+  "wallMs": 1041.26,
+  "summary": {
+    "map": {
+      "id": "ares-integracion-7x7-s2027",
+      "name": "Campo ARES de integración · 7×7",
+      "cols": 7,
+      "rows": 7
+    },
+    "status": "ended",
+    "endReason": "time",
+    "error": null,
+    "time": 180,
+    "physicsSteps": 36000,
+    "pose": {
+      "x": 0.18496696400470353,
+      "y": 0.1500004458540425,
+      "heading": -3.141579901664143
+    },
+    "chassis": {
+      "shape": "rectangular",
+      "color": "black",
+      "wheels": 4,
+      "wheelRadius": 0.027,
+      "halfLength": 0.079,
+      "halfWidth": 0.062,
+      "mass": 1,
+      "momentOfInertia": 0.003361666666666667,
+      "wheelGround": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "wheelLoads": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "pitch": 0,
+      "roll": 0
+    },
+    "score": {
+      "base": 50,
+      "totalPoints": 50,
+      "reliabilityRaw": 0,
+      "reliability": 0,
+      "exitBonus": 0,
+      "identifiedVictims": 0,
+      "identified": [],
+      "kitsScored": 0,
+      "silver": 10,
+      "blue": 40,
+      "bumps": 0,
+      "ramps": 0,
+      "stairs": 0,
+      "victimsPoints": 0,
+      "counts": {
+        "silver": 1,
+        "blue": 2,
+        "blueQualified": 0,
+        "bumps": 0,
+        "ramps": 0,
+        "stairs": 0,
+        "victims": 0
+      },
+      "lop": 0,
+      "lopReasons": [],
+      "exitScored": false,
+      "exitHold": 0,
+      "ended": false,
+      "endReason": null,
+      "visited": 35,
+      "visitedUnique": 18,
+      "checkpoint": {
+        "cell": [
+          0,
+          3
+        ],
+        "label": "plateada"
+      },
+      "blueStates": [
+        {
+          "cell": "1,0",
+          "visits": 2,
+          "scored": true,
+          "value": 20,
+          "waitDone": true,
+          "waited": 0
+        },
+        {
+          "cell": "2,4",
+          "visits": 2,
+          "scored": true,
+          "value": 20,
+          "waitDone": true,
+          "waited": 0
+        }
+      ],
+      "statuses": {
+        "kits": "no simulado en v1",
+        "misidentification": "no adjudicada en v1"
+      }
+    },
+    "events": [
+      {
+        "time": 1.315,
+        "type": "blue-wait",
+        "label": "Azul [1,0] visitada: reposo de 5 s antes de otra baldosa",
+        "points": 0,
+        "cell": "1,0"
+      },
+      {
+        "time": 8.3,
+        "type": "blue-rest",
+        "label": "Azul [1,0] completó 5 s de reposo; ya puede visitar otra baldosa",
+        "points": 0,
+        "cell": "1,0"
+      },
+      {
+        "time": 10.17,
+        "type": "blue",
+        "label": "Azul [1,0] puntuada tras espera y salida",
+        "points": 30,
+        "cell": "1,0"
+      },
+      {
+        "time": 45.795,
+        "type": "silver",
+        "label": "Checkpoint plateado [0, 3]",
+        "points": 10,
+        "cell": "0,3"
+      },
+      {
+        "time": 58.31,
+        "type": "blue-wait",
+        "label": "Azul [2,4] visitada: reposo de 5 s antes de otra baldosa",
+        "points": 0,
+        "cell": "2,4"
+      },
+      {
+        "time": 65.3,
+        "type": "blue-rest",
+        "label": "Azul [2,4] completó 5 s de reposo; ya puede visitar otra baldosa",
+        "points": 0,
+        "cell": "2,4"
+      },
+      {
+        "time": 67.715,
+        "type": "blue",
+        "label": "Azul [2,4] puntuada tras espera y salida",
+        "points": 30,
+        "cell": "2,4"
+      },
+      {
+        "time": 89.465,
+        "type": "blue-penalty",
+        "label": "Azul [2,4] revisitada: valor 30 → 20",
+        "points": -10,
+        "cell": "2,4"
+      },
+      {
+        "time": 89.465,
+        "type": "blue-wait",
+        "label": "Azul [2,4] visitada: reposo de 5 s antes de otra baldosa",
+        "points": 0,
+        "cell": "2,4"
+      },
+      {
+        "time": 96.5,
+        "type": "blue-rest",
+        "label": "Azul [2,4] completó 5 s de reposo; ya puede visitar otra baldosa",
+        "points": 0,
+        "cell": "2,4"
+      },
+      {
+        "time": 147,
+        "type": "blue-penalty",
+        "label": "Azul [1,0] revisitada: valor 30 → 20",
+        "points": -10,
+        "cell": "1,0"
+      },
+      {
+        "time": 147,
+        "type": "blue-wait",
+        "label": "Azul [1,0] visitada: reposo de 5 s antes de otra baldosa",
+        "points": 0,
+        "cell": "1,0"
+      },
+      {
+        "time": 154,
+        "type": "blue-rest",
+        "label": "Azul [1,0] completó 5 s de reposo; ya puede visitar otra baldosa",
+        "points": 0,
+        "cell": "1,0"
+      }
+    ],
+    "statuses": {
+      "kits": "no simulado en v1",
+      "misidentification": "no adjudicada en v1"
+    }
+  },
+  "pilot": {
+    "settings": {
+      "policy": "density",
+      "params": {},
+      "timeLimit": 180,
+      "moveTime": 4.2
+    },
+    "decisions": 20,
+    "controlTicks": 3600,
+    "visitedOrder": [
+      0,
+      1,
+      2,
+      3,
+      10,
+      17,
+      16,
+      15,
+      8,
+      7,
+      14,
+      21,
+      22,
+      29,
+      30,
+      23,
+      24,
+      31
+    ],
+    "stoppedAtExit": true,
+    "trace": [
+      {
+        "t": 0,
+        "cell": 0,
+        "observedVisited": 1,
+        "found": true,
+        "target": 1,
+        "selected": {
+          "u": 1,
+          "via": 0,
+          "path": [
+            1
+          ],
+          "steps": 1,
+          "travel_cost": 4.2,
+          "return_cost": 4.2,
+          "expected_extra_service": 0,
+          "worst_extra_service": 11,
+          "feasible": true,
+          "observable_value": 0,
+          "blue_loss": 0
+        },
+        "exit": {
+          "route_found": true,
+          "within_time": true,
+          "travel_time": 0,
+          "finish_time": 5,
+          "route": []
+        }
+      },
+      {
+        "t": 8.55,
+        "cell": 1,
+        "observedVisited": 2,
+        "found": true,
+        "target": 2,
+        "selected": {
+          "u": 2,
+          "via": 1,
+          "path": [
+            2
+          ],
+          "steps": 1,
+          "travel_cost": 4.2,
+          "return_cost": 13.399999999999999,
+          "expected_extra_service": 0,
+          "worst_extra_service": 11,
+          "feasible": true,
+          "observable_value": 0,
+          "blue_loss": 0
+        },
+        "exit": {
+          "route_found": true,
+          "within_time": true,
+          "travel_time": 4.2,
+          "finish_time": 17.75,
+          "route": [
+            0
+          ]
+        }
+      },
+      {
+        "t": 12.25,
+        "cell": 2,
+        "observedVisited": 3,
+        "found": true,
+        "target": 3,
+        "selected": {
+          "u": 3,
+          "via": 2,
+          "path": [
+            3
+          ],
+          "steps": 1,
+          "travel_cost": 4.2,
+          "return_cost": 17.599999999999998,
+          "expected_extra_service": 0,
+          "worst_extra_service": 11,
+          "feasible": true,
+          "observable_value": 0,
+          "blue_loss": 0
+        },
+        "exit": {
+          "route_found": true,
+          "within_time": true,
+          "travel_time": 13.399999999999999,
+          "finish_time": 30.65,
+          "route": [
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "t": 15.9,
+        "cell": 3,
+        "observedVisited": 4,
+        "found": true,
+        "target": 10,
+        "selected": {
+          "u": 10,
+          "via": 3,
+          "path": [
+            10
+          ],
+          "steps": 1,
+          "travel_cost": 4.2,
+          "return_cost": 21.799999999999997,
+          "expected_extra_service": 0,
+          "worst_extra_service": 11,
+          "feasible": true,
+          "observable_value": 0,
+          "blue_loss": 0
+        },
+        "exit": {
+          "route_found": true,
+          "within_time": true,
+          "travel_time": 17.599999999999998,
+          "finish_time": 38.5,
+          "route": [
+            2,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "t": 20.1,
+        "cell": 10,
+        "observedVisited": 5,
+        "found": true,
+        "target": 17,
+        "selected": {
+          "u": 17,
+          "via": 10,
+          "path": [
+            17
+          ],
+          "steps": 1,
+          "travel_cost": 4.2,
+          "return_cost": 25.999999999999996,
+          "expected_extra_service": 0,
+          "worst_extra_service": 11,
+          "feasible": true,
+          "observable_value": 0,
+          "blue_loss": 0
+        },
+        "exit": {
+          "route_found": true,
+          "within_time": true,
+          "travel_time": 21.8,
+          "finish_time": 46.900000000000006,
+          "route": [
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "t": 23.75,
+        "cell": 17,
+        "observedVisited": 6,
+        "found": true,
+        "target": 16,
+        "selected": {
+          "u": 16,
+          "via": 17,
+          "path": [
+            16
+          ],
+          "steps": 1,
+          "travel_cost": 4.2,
+          "return_cost": 30.199999999999996,
+          "expected_extra_service": 0,
+          "worst_extra_service": 11,
+          "feasible": true,
+          "observable_value": 0,
+          "blue_loss": 0
+        },
+        "exit": {
+          "route_found": true,
+          "within_time": true,
+          "travel_time": 26,
+          "finish_time": 54.75,
+          "route": [
+            10,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "t": 27.95,
+        "cell": 16,
+        "observedVisited": 7,
+        "found": true,
+        "target": 15,
+        "selected": {
+          "u": 15,
+          "via": 16,
+          "path": [
+            15
+          ],
+          "steps": 1,
+          "travel_cost": 4.2,
+          "return_cost": 34.4,
+          "expected_extra_service": 0,
+          "worst_extra_service": 11,
+          "feasible": true,
+          "observable_value": 0,
+          "blue_loss": 0
+        },
+        "exit": {
+          "route_found": true,
+          "within_time": true,
+          "travel_time": 30.2,
+          "finish_time": 63.15,
+          "route": [
+            17,
+            10,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "t": 31.6,
+        "cell": 15,
+        "observedVisited": 8,
+        "found": true,
+        "target": 8,
+        "selected": {
+          "u": 8,
+          "via": 15,
+          "path": [
+            8
+          ],
+          "steps": 1,
+          "travel_cost": 4.2,
+          "return_cost": 38.6,
+          "expected_extra_service": 0,
+          "worst_extra_service": 11,
+          "feasible": true,
+          "observable_value": 0,
+          "blue_loss": 0
+        },
+        "exit": {
+          "route_found": true,
+          "within_time": true,
+          "travel_time": 34.4,
+          "finish_time": 71,
+          "route": [
+            16,
+            17,
+            10,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "t": 35.8,
+        "cell": 8,
+        "observedVisited": 9,
+        "found": true,
+        "target": 7,
+        "selected": {
+          "u": 7,
+          "via": 8,
+          "path": [
+            7
+          ],
+          "steps": 1,
+          "travel_cost": 4.2,
+          "return_cost": 42.800000000000004,
+          "expected_extra_service": 0,
+          "worst_extra_service": 11,
+          "feasible": true,
+          "observable_value": 0,
+          "blue_loss": 0
+        },
+        "exit": {
+          "route_found": true,
+          "within_time": true,
+          "travel_time": 38.6,
+          "finish_time": 79.4,
+          "route": [
+            15,
+            16,
+            17,
+            10,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "t": 39.95,
+        "cell": 7,
+        "observedVisited": 10,
+        "found": true,
+        "target": 14,
+        "selected": {
+          "u": 14,
+          "via": 7,
+          "path": [
+            14
+          ],
+          "steps": 1,
+          "travel_cost": 4.2,
+          "return_cost": 47.00000000000001,
+          "expected_extra_service": 0,
+          "worst_extra_service": 11,
+          "feasible": true,
+          "observable_value": 0,
+          "blue_loss": 0
+        },
+        "exit": {
+          "route_found": true,
+          "within_time": true,
+          "travel_time": 42.8,
+          "finish_time": 87.75,
+          "route": [
+            8,
+            15,
+            16,
+            17,
+            10,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "t": 44.2,
+        "cell": 14,
+        "observedVisited": 11,
+        "found": true,
+        "target": 21,
+        "selected": {
+          "u": 21,
+          "via": 14,
+          "path": [
+            21
+          ],
+          "steps": 1,
+          "travel_cost": 4.2,
+          "return_cost": 51.20000000000001,
+          "expected_extra_service": 0,
+          "worst_extra_service": 11,
+          "feasible": true,
+          "observable_value": 0,
+          "blue_loss": 0
+        },
+        "exit": {
+          "route_found": true,
+          "within_time": true,
+          "travel_time": 47,
+          "finish_time": 96.2,
+          "route": [
+            7,
+            8,
+            15,
+            16,
+            17,
+            10,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "t": 47.85,
+        "cell": 21,
+        "observedVisited": 12,
+        "found": true,
+        "target": 22,
+        "selected": {
+          "u": 22,
+          "via": 21,
+          "path": [
+            22
+          ],
+          "steps": 1,
+          "travel_cost": 4.2,
+          "return_cost": 55.40000000000001,
+          "expected_extra_service": 0,
+          "worst_extra_service": 11,
+          "feasible": true,
+          "observable_value": 0,
+          "blue_loss": 0
+        },
+        "exit": {
+          "route_found": true,
+          "within_time": true,
+          "travel_time": 51.2,
+          "finish_time": 104.05000000000001,
+          "route": [
+            14,
+            7,
+            8,
+            15,
+            16,
+            17,
+            10,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "t": 52.05,
+        "cell": 22,
+        "observedVisited": 13,
+        "found": true,
+        "target": 29,
+        "selected": {
+          "u": 29,
+          "via": 22,
+          "path": [
+            29
+          ],
+          "steps": 1,
+          "travel_cost": 4.2,
+          "return_cost": 59.600000000000016,
+          "expected_extra_service": 0,
+          "worst_extra_service": 11,
+          "feasible": true,
+          "observable_value": 0,
+          "blue_loss": 0
+        },
+        "exit": {
+          "route_found": true,
+          "within_time": true,
+          "travel_time": 55.400000000000006,
+          "finish_time": 112.45000000000002,
+          "route": [
+            21,
+            14,
+            7,
+            8,
+            15,
+            16,
+            17,
+            10,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "t": 56.2,
+        "cell": 29,
+        "observedVisited": 14,
+        "found": true,
+        "target": 30,
+        "selected": {
+          "u": 30,
+          "via": 29,
+          "path": [
+            30
+          ],
+          "steps": 1,
+          "travel_cost": 4.2,
+          "return_cost": 63.80000000000002,
+          "expected_extra_service": 0,
+          "worst_extra_service": 11,
+          "feasible": true,
+          "observable_value": 0,
+          "blue_loss": 0
+        },
+        "exit": {
+          "route_found": true,
+          "within_time": true,
+          "travel_time": 59.60000000000001,
+          "finish_time": 120.80000000000001,
+          "route": [
+            22,
+            21,
+            14,
+            7,
+            8,
+            15,
+            16,
+            17,
+            10,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "t": 65.55,
+        "cell": 30,
+        "observedVisited": 15,
+        "found": true,
+        "target": 23,
+        "selected": {
+          "u": 23,
+          "via": 30,
+          "path": [
+            23
+          ],
+          "steps": 1,
+          "travel_cost": 4.2,
+          "return_cost": 73.00000000000001,
+          "expected_extra_service": 0,
+          "worst_extra_service": 11,
+          "feasible": true,
+          "observable_value": 0,
+          "blue_loss": 0
+        },
+        "exit": {
+          "route_found": true,
+          "within_time": true,
+          "travel_time": 63.80000000000001,
+          "finish_time": 134.35000000000002,
+          "route": [
+            29,
+            22,
+            21,
+            14,
+            7,
+            8,
+            15,
+            16,
+            17,
+            10,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "t": 69.85,
+        "cell": 23,
+        "observedVisited": 16,
+        "found": true,
+        "target": 24,
+        "selected": {
+          "u": 24,
+          "via": 23,
+          "path": [
+            24
+          ],
+          "steps": 1,
+          "travel_cost": 4.2,
+          "return_cost": 77.20000000000002,
+          "expected_extra_service": 0,
+          "worst_extra_service": 11,
+          "feasible": true,
+          "observable_value": 0,
+          "blue_loss": 0
+        },
+        "exit": {
+          "route_found": true,
+          "within_time": true,
+          "travel_time": 73.00000000000001,
+          "finish_time": 147.85000000000002,
+          "route": [
+            30,
+            29,
+            22,
+            21,
+            14,
+            7,
+            8,
+            15,
+            16,
+            17,
+            10,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "t": 74.05,
+        "cell": 24,
+        "observedVisited": 17,
+        "found": true,
+        "target": 31,
+        "selected": {
+          "u": 31,
+          "via": 24,
+          "path": [
+            31
+          ],
+          "steps": 1,
+          "travel_cost": 4.2,
+          "return_cost": 81.40000000000002,
+          "expected_extra_service": 0,
+          "worst_extra_service": 11,
+          "feasible": true,
+          "observable_value": 0,
+          "blue_loss": 0
+        },
+        "exit": {
+          "route_found": true,
+          "within_time": true,
+          "travel_time": 77.20000000000002,
+          "finish_time": 156.25,
+          "route": [
+            23,
+            30,
+            29,
+            22,
+            21,
+            14,
+            7,
+            8,
+            15,
+            16,
+            17,
+            10,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "t": 78.3,
+        "cell": 31,
+        "observedVisited": 18,
+        "found": false,
+        "target": null,
+        "selected": null,
+        "exit": {
+          "route_found": true,
+          "within_time": true,
+          "travel_time": 81.40000000000002,
+          "finish_time": 164.70000000000002,
+          "route": [
+            24,
+            23,
+            30,
+            29,
+            22,
+            21,
+            14,
+            7,
+            8,
+            15,
+            16,
+            17,
+            10,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "t": 96.75,
+        "cell": 30,
+        "observedVisited": 18,
+        "found": false,
+        "target": null,
+        "selected": null,
+        "exit": {
+          "route_found": true,
+          "within_time": true,
+          "travel_time": 63.80000000000001,
+          "finish_time": 165.55,
+          "route": [
+            29,
+            22,
+            21,
+            14,
+            7,
+            8,
+            15,
+            16,
+            17,
+            10,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "t": 154.25,
+        "cell": 1,
+        "observedVisited": 18,
+        "found": false,
+        "target": null,
+        "selected": null,
+        "exit": {
+          "route_found": true,
+          "within_time": true,
+          "travel_time": 4.2,
+          "finish_time": 163.45,
+          "route": [
+            0
+          ]
+        }
+      }
+    ],
+    "pathLog": [
+      {
+        "t": 0,
+        "from": 0,
+        "to": 1,
+        "cells": [
+          1
+        ]
+      },
+      {
+        "t": 8.55,
+        "from": 1,
+        "to": 2,
+        "cells": [
+          2
+        ]
+      },
+      {
+        "t": 12.25,
+        "from": 2,
+        "to": 3,
+        "cells": [
+          3
+        ]
+      },
+      {
+        "t": 15.9,
+        "from": 3,
+        "to": 10,
+        "cells": [
+          10
+        ]
+      },
+      {
+        "t": 20.1,
+        "from": 10,
+        "to": 17,
+        "cells": [
+          17
+        ]
+      },
+      {
+        "t": 23.75,
+        "from": 17,
+        "to": 16,
+        "cells": [
+          16
+        ]
+      },
+      {
+        "t": 27.95,
+        "from": 16,
+        "to": 15,
+        "cells": [
+          15
+        ]
+      },
+      {
+        "t": 31.6,
+        "from": 15,
+        "to": 8,
+        "cells": [
+          8
+        ]
+      },
+      {
+        "t": 35.8,
+        "from": 8,
+        "to": 7,
+        "cells": [
+          7
+        ]
+      },
+      {
+        "t": 39.95,
+        "from": 7,
+        "to": 14,
+        "cells": [
+          14
+        ]
+      },
+      {
+        "t": 44.2,
+        "from": 14,
+        "to": 21,
+        "cells": [
+          21
+        ]
+      },
+      {
+        "t": 47.85,
+        "from": 21,
+        "to": 22,
+        "cells": [
+          22
+        ]
+      },
+      {
+        "t": 52.05,
+        "from": 22,
+        "to": 29,
+        "cells": [
+          29
+        ]
+      },
+      {
+        "t": 56.2,
+        "from": 29,
+        "to": 30,
+        "cells": [
+          30
+        ]
+      },
+      {
+        "t": 65.55,
+        "from": 30,
+        "to": 23,
+        "cells": [
+          23
+        ]
+      },
+      {
+        "t": 69.85,
+        "from": 23,
+        "to": 24,
+        "cells": [
+          24
+        ]
+      },
+      {
+        "t": 74.05,
+        "from": 24,
+        "to": 31,
+        "cells": [
+          31
+        ]
+      }
+    ],
+    "finalObservedCells": [
+      {
+        "kind": 2,
+        "agenda_value": 0,
+        "open_mask": 2,
+        "visited": true,
+        "blue_visits": 0
+      },
+      {
+        "kind": 3,
+        "agenda_value": 0,
+        "open_mask": 10,
+        "visited": true,
+        "blue_visits": 2
+      },
+      {
+        "kind": 1,
+        "agenda_value": 0,
+        "open_mask": 10,
+        "visited": true,
+        "blue_visits": 0
+      },
+      {
+        "kind": 1,
+        "agenda_value": 0,
+        "open_mask": 12,
+        "visited": true,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 1,
+        "agenda_value": 0,
+        "open_mask": 6,
+        "visited": true,
+        "blue_visits": 0
+      },
+      {
+        "kind": 1,
+        "agenda_value": 0,
+        "open_mask": 14,
+        "visited": true,
+        "blue_visits": 0
+      },
+      {
+        "kind": 1,
+        "agenda_value": 0,
+        "open_mask": 8,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 1,
+        "agenda_value": 0,
+        "open_mask": 5,
+        "visited": true,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 1,
+        "agenda_value": 0,
+        "open_mask": 5,
+        "visited": true,
+        "blue_visits": 0
+      },
+      {
+        "kind": 1,
+        "agenda_value": 0,
+        "open_mask": 3,
+        "visited": true,
+        "blue_visits": 0
+      },
+      {
+        "kind": 1,
+        "agenda_value": 0,
+        "open_mask": 10,
+        "visited": true,
+        "blue_visits": 0
+      },
+      {
+        "kind": 1,
+        "agenda_value": 0,
+        "open_mask": 9,
+        "visited": true,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 4,
+        "agenda_value": 0,
+        "open_mask": 3,
+        "visited": true,
+        "blue_visits": 0
+      },
+      {
+        "kind": 1,
+        "agenda_value": 0,
+        "open_mask": 12,
+        "visited": true,
+        "blue_visits": 0
+      },
+      {
+        "kind": 1,
+        "agenda_value": 0,
+        "open_mask": 6,
+        "visited": true,
+        "blue_visits": 0
+      },
+      {
+        "kind": 1,
+        "agenda_value": 0,
+        "open_mask": 12,
+        "visited": true,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 1,
+        "agenda_value": 0,
+        "open_mask": 3,
+        "visited": true,
+        "blue_visits": 0
+      },
+      {
+        "kind": 3,
+        "agenda_value": 0,
+        "open_mask": 9,
+        "visited": true,
+        "blue_visits": 2
+      },
+      {
+        "kind": 1,
+        "agenda_value": 0,
+        "open_mask": 5,
+        "visited": true,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 1,
+        "agenda_value": 0,
+        "open_mask": 1,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      },
+      {
+        "kind": 0,
+        "agenda_value": 0,
+        "open_mask": 0,
+        "visited": false,
+        "blue_visits": 0
+      }
+    ]
+  }
+}
