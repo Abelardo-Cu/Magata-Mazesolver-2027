@@ -1,0 +1,73 @@
+{
+  "schema": "ares-p2-sim-reference-values/v1",
+  "meta": {
+    "fecha": "2026-12-29",
+    "titulo": "ARES-P2-SIM — valores iniciales de referencia, no reglas universales",
+    "advertencia": "Los bloques rules_2027 son citas de trabajo del reglamento archivado; ante discrepancia prevalece el PDF ingles. Todo lo marcado E, B o I es parametrizable, no una propiedad medida del robot fisico. Los modelos de planta, percepcion y firmware descritos en los documentos 01-06 son especificacion, no firmware compilado ni validacion experimental.",
+    "unidades": {"longitud": "m", "tiempo": "s", "angulo": "rad salvo sufijo _deg", "temperatura": "C", "tension": "V", "corriente": "A", "masa": "kg"},
+    "coordenadas": {"mundo": "x derecha, y arriba en planta, z arriba; yaw positivo antihorario visto desde +Z", "robot": "x delante, y izquierda, z arriba"}
+  },
+  "rules_2027": {
+    "fuente": "../reglamento/fuentes/RCJRescueMaze2027-final_LastUpdated-2026-12-18.pdf",
+    "ronda": {"duracion_max_s": 480, "incluye_calibracion": true, "identificacion": {"pulsos_on": 5, "on_ms": 500, "off_ms": 500, "total_ms": 5000, "duty": 0.5, "movimiento_permitido": false}, "salida": {"luz": "fija continua", "duracion_ms": 5000, "sobre_inicio": true, "estacionario": true}},
+    "azul": {"espera_quieto_ininterrumpida_s": 5, "otorga_tras_visita_posterior_exitosa_otra_ficha": true, "valor_inicial": 30, "degradacion_por_revisita": 10, "valor_minimo": 0},
+    "victima": {"radio_semicirculo_identificacion": 0.15, "identificar": "robot dentro y estacionario durante el patron completo", "entregar_kit": ["identificacion valida", "kit completamente desplegado y detenido", "kit completamente dentro del semicirculo", "robot completamente fuera del semicirculo"]},
+    "puntuacion_base": {"identificacion": {"SONRIENTE_LINEAL": 5, "SONRIENTE_FLOTANTE": 15, "COGNITIVA_LINEAL": 10, "COGNITIVA_FLOTANTE": 30}, "kits": {"HARMED": {"primer_kit_valido": {"base": 10, "reliability": 10}, "dos_o_mas_kits_validos": {"base": 30, "reliability": 20}, "maximo_base_por_victima": 30}, "STABLE": {"primer_kit_valido": {"base": 10, "reliability": 10}, "segundo_no_indicado_como_puntuable": true}, "UNHARMED": 0}, "azul_primera_visita_valida": 30, "plateada_checkpoint": 10, "rampa": 10, "escalera": 10, "resalto_velocidad": 5, "negra": {"base": 0, "loss_of_progress": true}, "misidentification_resta_del_total": 5, "reliability_bruta": "10*N_identificaciones + rel_kits + 10*N_azules_servidas_con_exactamente_1_visita", "reliability": "max(0, reliability_bruta - 15*N_LoP)", "exit_bonus_si_salio": "10*N_identificaciones + 10*N_azules_servidas_con_exactamente_1_visita + 5*N_rampas + 5*N_escaleras", "base": "B_id + B_kits + B_azul + 10*N_plateadas + 5*N_resaltos + 10*N_rampas + 10*N_escaleras", "total": "max(0, base + reliability + exit_bonus - 5*N_misidentificaciones)"},
+    "notas_de_puntuacion": ["V,K,B,L y E_sc se interpretan por el juez oficial; no se recalculan desde valores de agenda ARES.", "Identificacion correcta y kits son componentes distintos; una mala clasificacion no recibe los puntos que no correspondan.", "Azul, rampa, escalera y resalto dependen de la visita posterior pertinente; no son puntos inmediatos por tocar."]
+  },
+  "world_reference_E": {
+    "grilla": {"celda_paso_nominal_m": 0.30, "rango_reglas_paso_m": [0.26, 0.32], "ejemplo_banco": [15, 15], "inicio_ejemplo_banco": [7, 7]},
+    "muros": {"altura_minima_reglamentaria_m": 0.125, "altura_fixture_m": 0.150, "techo_operativo_min_m": 0.250, "grosor_configurable_m": 0.0125, "margen_movimiento_libre_m": 0.010},
+    "relieve_opt_in": {"rampa_normal_deg": 25, "rampa_hz_deg": 30, "resalto_normal_m": 0.01, "resalto_hz_m": 0.02, "escombro_hasta_m": 0.01, "obstaculo_altura_min_m": 0.15, "obstaculo_separacion_min_m": 0.20},
+    "fichas_piso": {"clases_logicas": ["NORMAL", "INICIO", "AZUL", "PLATEADA", "NEGRA", "ROJA", "RESALTO", "DESCONOCIDA"], "significado_de_color": "propuesta de etiquetas internas; la apariencia real debe calibrarse con reglas y pruebas de vision"},
+    "generacion": {"semillas_registro": [11, 29, 47], "garantizar_camino_transitable": true, "probar_minimos_y_maximos_de_holgura": true, "perfil_linea_base": ["HORIZONTAL", "NORMAL", "AZUL", "PLATEADA", "NEGRA"], "relieve_fuera_de_linea_base": true},
+    "kits_desplegados": {"forma_referencia": "cubo", "arista_m": 0.020, "volumen_cm3": 8.0, "minimo_reglamentario_por_dimension_m": 0.015, "minimo_reglamentario_volumen_cm3": 3.375, "masa_kg": "calibrar; no hay maximo publicado"},
+    "juez_virtual": {"perfil_identificacion_por_defecto": "ID_CENTER", "perfil_identificacion_conservador": "ID_STRICT_FOOTPRINT", "ID_CENTER": "supuesto de ingenieria: centro del robot dentro del semicirculo; pendiente de confirmar con comite", "ID_STRICT_FOOTPRINT": "lectura conservadora de auditoria: huella completa dentro; con R=0.110 m y semicirculo de radio 0.15 m resulta inviable para este chasis", "entrega": "comprobar cuerpo rigido completo del kit dentro y poligono completo del robot/apendices fuera", "separacion_entrega_referencia_m": 0.010, "verdad_solo_en_mundo_y_juez": true}
+  },
+  "robot_reference_E": {
+    "arquitectura_I": {"traccion": "4 motores en 4 ruedas, dos motores por canal izquierdo/derecho con L298P provisional", "mcus": "ESP32 principal + shield expansor; minimo 2 ESP32-CAM con misiones separadas, hasta 3 si se justifica", "tof": 4, "imu": "giroscopio Z + acelerometro 3D, 6 ejes", "encoders_rueda": false, "alimentacion_candidata": "LiPo 3S", "tolva": "servos por canal; numero final abierto; dos es banco minimo de prueba"},
+    "geometria": {"radio_huella_max_m": 0.110, "altura_total_trabajo_m": 0.240, "track_b_m": 0.200, "wheelbase_a_m": 0.150, "radio_rueda_rw_m": 0.035, "ancho_rueda_m": 0.020},
+    "tof": {"alcance_util_m": [0.040, 1.200], "resolucion_m": 0.001, "tasa_Hz": 20.0, "latencia_s": [0.020, 0.035], "semiangulo_cono_deg": 12.0, "origenes_robot_m": {"F": [0.095, 0.0, 0.090], "B": [-0.095, 0.0, 0.090], "L": [0.0, 0.095, 0.090], "R": [0.0, -0.095, 0.090]}, "boresights": {"F": "+x", "B": "-x", "L": "+y", "R": "-y"}, "offset_eje_referencia_m": 0.095, "umbral_pared_frac_paso": 0.75, "ruido_sigma_modelo_m": 0.004, "sesgo_tipico_modelo_m": 0.0, "blanco_min_m": 0.040},
+    "imu": {"frecuencia_Hz": 200.0, "posicion_robot_m": [0.0, 0.0, 0.060], "ruido_giro_densidad_rad_s_sqrtHz": 0.0005, "sesgo_giro_inicial_rad_s": 0.010, "paseo_sesgo_rad_s2_sqrtHz": 0.0001, "rango_giroscopio_rad_s": 4.0, "ruido_acel_m_s2": 0.05},
+    "camaras_modelo": {"CAM_V": {"posicion_m": [0.025, 0.0, 0.205], "boresight": "+x inclinado hacia abajo", "pitch_abajo_deg": 30.0, "fov_h_deg": 65.0, "fov_v_deg": 58.0, "resolucion_px": [640, 480], "fps": 15.0, "uso": "victimas, caras y anillos"}, "CAM_F": {"posicion_m": [0.080, 0.0, 0.075], "boresight": "+x inclinado hacia abajo", "pitch_abajo_deg": 55.0, "fov_h_deg": 100.0, "fov_v_deg": 80.0, "resolucion_px": [640, 480], "fps": 10.0, "uso": "piso, llegada y kits"}, "CAM_A": {"habilitada_por_defecto": false, "posicion_m": [0.085, 0.0, 0.165], "boresight": "+x horizontal o leve inclinacion abajo", "fov_h_deg": 75.0, "fov_v_deg": 60.0, "uso": "apoyo opcional; no reemplaza sensores base"}},
+    "leds": {"corona": {"posicion": "nivel superior, difusor visible 360 grados", "color": "neutro de referencia; el reglamento no impone color", "canal_separado_de_toda_camara": true, "pwm_adorno_durante_patron": false}, "local_por_camara": {"encendido": "solo durante captura; no usar corona como flash", "duty_referencia_0_255": 128}},
+    "motores": {"radio_rueda_m": 0.035, "track_b_m": 0.200, "pwm_frecuencia_Hz": 20000.0, "pwm_resolucion_bits": 8, "pwm_max": 255, "zona_muerta_duty_frac": 0.10, "velocidad_angular_max_virtual_rad_s": 100.0, "tau_motor_s": 0.10, "factor_giro_skid": 0.78, "friccion_lateral": "calibrar; el modelo skid introduce perdida angular"},
+    "energia": {"quimica": "LiPo 3S de referencia", "tension_nominal_V": 11.1, "capacidad_referencia_Ah": 2.1, "v_max_carga_V": 12.6, "v_min_segura_V": 9.9, "regulador_logico_V": 5.0, "resistencia_interna_pack_ohm": 0.035, "consumo_logica_A": 0.35, "presupuesto_mision_min_s": 480.0, "margen_autonomia_exigido": "medir; los valores son hipotesis de fixture"},
+    "servos": {"periodo_referencia_ms": 20.0, "pulso_min_us": 500.0, "pulso_max_us": 2500.0, "angulo_min_deg": 0.0, "angulo_max_deg": 180.0, "hold_deg": 70.0, "release_deg": 140.0, "t_open_s": 0.35, "t_return_s": 0.35, "corriente_pico_A": 1.2},
+    "kits_fisicos": {"masa_kg": 0.012, "coef_restauracion": 0.20, "friccion_suelo": 0.55, "asentamiento_tipico_s": 0.8, "max_intentos_reintento_mismo_action_id": 0}
+  },
+  "firmware_reference_E": {
+    "frecuencias_Hz": {"control_motor": 150.0, "seguridad": 50.0, "imu": 200.0, "tof_por_sensor": 20.0, "planificacion_aviso_ms": 50.0},
+    "control": {"kp_yaw": 2.4, "kd_yaw": 0.05, "kp_lateral": 3.0, "ki_lateral": 0.0, "omega_max_rad_s": 1.2, "v_crucero_m_s": 0.20, "tol_yaw_deg": 4.0, "tol_yaw_estable_ms": 150, "holgura_minima_m": 0.012},
+    "quietud": {"estimada_giro_rad_s": 0.02, "estimada_ventana_ms": 100, "verdad_v_m_s": 0.005, "verdad_giro_rad_s": 0.01, "azul_confirmacion_real_ms": 5000, "identificacion_real_ms": 5000, "salida_real_ms": 5000},
+    "servicio": {"espera_max_kit_s": 4.0, "timeout_servo_s": 1.5, "debounce_salida_ms": 20},
+    "vision": {"confianza_min_victima": 0.85, "perdida_traslado": "abstenerse o pedir nueva observacion", "latencia_max_frame_v_s": 0.15, "evitar_uso_de_etiquetas_de_mundo": true}
+  },
+  "ares_kernel_A": {
+    "fuente": "../puntuacion_maxima/politicas_normativas.py",
+    "clase": "EstadisticaLisas",
+    "configuracion_verificada": {"perfil_lisas": {"w_victima": 4.0, "mu": 30.0, "p": 0.08, "kits": 0.09}, "familia_base": {"lam": 6.0, "riesgo": 1.0, "bono_victima": 0.0}, "campeon_nominal_empirico": {"familia": "ARES base", "lam": 16.0, "bono_victima": 0.0}, "adaptativo_lam16": {"lam": 16.0, "w_victima": 4.0, "mu": 15.0, "p": 0.10, "kits": 0.11, "umbral_p": 0.08, "pendiente": 700.0, "alpha_min": 0.0, "alpha_max": 50.0}},
+    "valores_observables_agenda": {"azul_nueva": 50.0, "azul_visitas": {"1": 50.0, "2": 20.0, "3": 10.0, "4_o_mas": 0.0}, "plateada": 10.0, "resalto": 5.0, "negra": null},
+    "perdida_azul_reentrada": [30.0, 10.0, 10.0],
+    "costes_banco_B": {"move_time_s": 1.0, "kit_time_s": 1.0, "espera_azul_s": 5.0, "limite_s": 480.0, "peor_victima_lisa_s": 5.0, "peor_kits_por_victima": 2, "max_victimas_lisas_servicio": 3},
+    "prior_estado": {"sonriente": 5.0, "cognitiva_base": 10.0, "anillos_esperados": 20.0, "kits_bono_por_victima": {"0_kits": 50.0, "1_kit": 20.0, "2_kits": 0.0}, "kits_esperados_por_tipo": {"sonriente": 2, "cognitiva": 1, "unharmed": 0}},
+    "nota": "Los valores de agenda no son puntos oficiales. En modo O se alimentan valores idealizados del banco; en G beliefs observables y riesgo conservador. No se garantiza optimo global ni exploracion total."
+  },
+  "perfiles_ejecucion": {
+    "ORACLE_BENCH": {"expone_verdad_al_kernel": true, "expone_verdad_a_la_vision": false, "uso": "paridad Python/C++ y depuracion de formulas", "movimiento": "por arista; costes deterministas del banco", "despliegue": "automatico tras servicio de agenda", "no_probar": "autonomia visual real"},
+    "DIGITAL_TWIN": {"expone_verdad_al_kernel": false, "fuentes_firmware": ["ToF", "IMU", "camaras renderizadas", "confirmaciones de actuadores"], "juez_oculto": true, "modelo_planta": "dinamica skid simplificada, sensores con ruido, servos y kits con tiempo fisico", "requiere": "adaptador de creencias G y pruebas con perturbaciones"},
+    "TERRAIN_CAPABLE": {"opt_in": true, "fuera_de_linea_base": true, "requiere": "sensores/controlador de terreno y validacion propios"}
+  },
+  "perturbaciones_aceptacion_E": {
+    "semillas": [11, 29, 47],
+    "sensor_dropout_prob": 0.02,
+    "latencia_extra_frame_ms": [0.0, 40.0, 100.0],
+    "escala_ganancia_motor": [0.80, 1.0, 1.20],
+    "sesgo_imu_extra_rad_s": 0.015,
+    "bateria_inicial_soc": [0.55, 0.90, 1.0],
+    "error_colocacion_robot_radio_m": 0.02,
+    "variacion_paso_m": [0.26, 0.28, 0.30, 0.32],
+    "fallos_inyectados": ["perdida_camara_v", "timeout_tof", "atasco_motor", "brownout", "servo_atascado", "movimiento_durante_patron"]
+  },
+  "trazabilidad": {"README": "README.md", "mundo_juez": "01_mundo_reglas_y_juez.md", "sensores_percepcion": "02_sensores_y_percepcion.md", "algoritmo": "03_algoritmo_ares_v2.md", "actuadores_control": "04_actuadores_y_control.md", "firmware": "05_firmware_maquina_de_estados.md", "contratos_pruebas": "06_simulador_contratos_y_pruebas.md", "reglamento_sintetizado": "../reglamento/reglamento-2027.md", "pdf": "../reglamento/fuentes/RCJRescueMaze2027-final_LastUpdated-2026-12-18.pdf"}
+}
