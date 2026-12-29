@@ -1,0 +1,18 @@
+{
+  "name": "magata-mazesolver-2027",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ARES-P2-SIM: kernel de planificación C++17 verificado contra el oráculo y adaptador de laboratorio al gemelo Rescue Maze.",
+  "scripts": {
+    "build:host": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/build_host.ps1",
+    "pretest": "npm run build:host",
+    "test": "node --test tests/ares.test.mjs",
+    "parity:smoke": "python tools/parity.py --suite smoke",
+    "twin:run": "node twin/run_integration.mjs",
+    "twin:benchmark": "node tools/benchmark_twin.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

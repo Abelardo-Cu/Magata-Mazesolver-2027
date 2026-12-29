@@ -1,0 +1,15 @@
+# Dependencias y artefactos regenerables
+node_modules/
+build/
+*.obj
+*.pdb
+*.exe
+__pycache__/
+*.py[cod]
+
+# Caché local
+.twin-cache/
+*.log
+.vscode/
+.DS_Store
+Thumbs.db
